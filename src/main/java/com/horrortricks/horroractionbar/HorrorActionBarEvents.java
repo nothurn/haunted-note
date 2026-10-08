@@ -32,7 +32,7 @@ import org.slf4j.Logger;
 
 @EventBusSubscriber(modid = "horroractionbar")
 public final class HorrorActionBarEvents {
-   private static final int DEBUG_COMMAND_PERMISSION_LEVEL = 0;
+   private static final int DEBUG_COMMAND_PERMISSION_LEVEL = 2;
    private static final int REFRESH_INTERVAL_TICKS = 40;
    private static final Logger LOGGER = LogUtils.getLogger();
    private static final int RESPAWN_DELAY_MIN_TICKS = 20;
@@ -130,7 +130,7 @@ public final class HorrorActionBarEvents {
 
    private static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
       dispatcher.register(
-         (LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("horroractionbar").requires(source -> source.hasPermission(0)))
+         (LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("horroractionbar").requires(source -> source.hasPermission(DEBUG_COMMAND_PERMISSION_LEVEL)))
             .then(
                ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("trigger")
                            .executes(context -> triggerNow((CommandSourceStack)context.getSource())))
@@ -274,7 +274,7 @@ public final class HorrorActionBarEvents {
    private static void scheduleNextBroadcast(long gameTime, RandomSource random) {
       int min = (Integer)HorrorActionBarConfig.MIN_INTERVAL_TICKS.get();
       int max = Math.max(min, (Integer)HorrorActionBarConfig.MAX_INTERVAL_TICKS.get());
-      int delay = min + random.nextInt(max - min + 1);
+      int delay = randomInclusive(random, min, max);
       nextBroadcastGameTime = gameTime + delay;
    }
 
@@ -292,8 +292,13 @@ public final class HorrorActionBarEvents {
    private static void scheduleNextPlayer(UUID id, long gameTime, RandomSource random) {
       int min = (Integer)HorrorActionBarConfig.MIN_INTERVAL_TICKS.get();
       int max = Math.max(min, (Integer)HorrorActionBarConfig.MAX_INTERVAL_TICKS.get());
-      int delay = min + random.nextInt(max - min + 1);
+      int delay = randomInclusive(random, min, max);
       NEXT_PLAYER_GAME_TIME.put(id, gameTime + delay);
+   }
+
+   private static int randomInclusive(RandomSource random, int min, int max) {
+      long range = (long)max - min + 1L;
+      return min + (int)Math.floorMod(random.nextLong(), range);
    }
 
    private static void beginBroadcastDisplay(MinecraftServer server, long gameTime, RandomSource random) {
