@@ -17,6 +17,9 @@ final class HorrorActionBarSituations {
    private static final long LONG_SESSION_TICKS = 72000L;
    private static final long STILL_TICKS_THRESHOLD = 2400L;
    private static final long RECENT_DAMAGE_WINDOW_TICKS = 600L;
+   private static final long POST_WAKE_WINDOW_TICKS = 2400L;
+   private static final long CONTAINER_NIGHT_WINDOW_TICKS = 600L;
+   private static final int VOID_EDGE_DROP_DEPTH = 12;
    private static final float LOW_HEALTH_FRACTION = 0.3F;
    private static final int DEEP_Y_THRESHOLD = 0;
    private static final long DEEP_NIGHT_MIN_DAYTIME = 17500L;
@@ -41,6 +44,26 @@ final class HorrorActionBarSituations {
 
    static void onPlayerLoggedOut(ServerPlayer player) {
       STATES.remove(player.getUUID());
+   }
+
+   static void clearAll() {
+      STATES.clear();
+   }
+
+   static void markWokeUp(ServerPlayer player, long gameTime) {
+      PlayerState state = STATES.computeIfAbsent(
+         player.getUUID(),
+         id -> new PlayerState(gameTime, player.position(), gameTime, player.getHealth(), gameTime)
+      );
+      state.lastWakeGameTime = gameTime;
+   }
+
+   static void markContainerOpenedInDark(ServerPlayer player, long gameTime) {
+      PlayerState state = STATES.computeIfAbsent(
+         player.getUUID(),
+         id -> new PlayerState(gameTime, player.position(), gameTime, player.getHealth(), gameTime)
+      );
+      state.lastContainerNightGameTime = gameTime;
    }
 
    static void trackPlayer(ServerPlayer player, long gameTime) {
@@ -88,6 +111,10 @@ final class HorrorActionBarSituations {
          matched.add(HorrorActionBarCategory.MOUNTAIN);
       }
 
+      if (isNearVoidOrCliffEdge(level, pos)) {
+         matched.add(HorrorActionBarCategory.VOID_EDGE);
+      }
+
       if (player.getServer().getPlayerList().getPlayerCount() <= 1) {
          matched.add(HorrorActionBarCategory.ALONE);
       }
@@ -105,6 +132,14 @@ final class HorrorActionBarSituations {
          if (lowHealthNow || gameTime - state.lastDamageGameTime <= 600L) {
             matched.add(HorrorActionBarCategory.LOW_HEALTH);
          }
+
+         if (state.lastWakeGameTime >= 0L && gameTime - state.lastWakeGameTime <= POST_WAKE_WINDOW_TICKS) {
+            matched.add(HorrorActionBarCategory.POST_WAKE);
+         }
+
+         if (state.lastContainerNightGameTime >= 0L && gameTime - state.lastContainerNightGameTime <= CONTAINER_NIGHT_WINDOW_TICKS) {
+            matched.add(HorrorActionBarCategory.CONTAINER_NIGHT);
+         }
       } else if (lowHealthNow) {
          matched.add(HorrorActionBarCategory.LOW_HEALTH);
       }
@@ -120,6 +155,30 @@ final class HorrorActionBarSituations {
       } else {
          return y >= -32 ? HorrorActionBarCategory.DEPTH_DEEP : HorrorActionBarCategory.DEPTH_ABYSSAL;
       }
+   }
+
+   private static boolean isNearVoidOrCliffEdge(ServerLevel level, BlockPos pos) {
+      int minY = level.getMinBuildHeight();
+      int[][] offsets = new int[][]{{2, 0}, {-2, 0}, {0, 2}, {0, -2}};
+      int dropSides = 0;
+      for (int[] off : offsets) {
+         BlockPos probe = pos.offset(off[0], 0, off[1]);
+         if (!level.hasChunkAt(probe.getX(), probe.getZ())) {
+            continue;
+         }
+         boolean solidFound = false;
+         int limit = Math.max(minY, probe.getY() - VOID_EDGE_DROP_DEPTH);
+         for (int y = probe.getY(); y >= limit; y--) {
+            if (!level.getBlockState(new BlockPos(probe.getX(), y, probe.getZ())).isAir()) {
+               solidFound = true;
+               break;
+            }
+         }
+         if (!solidFound) {
+            dropSides++;
+         }
+      }
+      return dropSides >= 1 && !level.getBlockState(pos.below()).isAir();
    }
 
    private static boolean isElevated(ServerLevel level, BlockPos pos) {
@@ -158,6 +217,8 @@ final class HorrorActionBarSituations {
       private float lastHealth;
       private long lastDamageGameTime;
       private long lastSampleGameTime;
+      private long lastWakeGameTime = -999999L;
+      private long lastContainerNightGameTime = -999999L;
 
       private PlayerState(long sessionStartGameTime, Vec3 lastPosition, long lastMovedGameTime, float lastHealth, long lastDamageGameTime) {
          this.sessionStartGameTime = sessionStartGameTime;

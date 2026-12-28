@@ -1,0 +1,161 @@
+# Haunted Note - the notes that turn up in chests (German)
+#
+# See notes_en.txt for the format. Both files need the same sections.
+
+[name]
+Gefalteter Zettel
+
+[1]
+Ich habe vor dir hier gewohnt. Aus der Truhe brauche ich nichts, ich leihe mir nur eine Ecke davon.
+
+Du kommst hier schon zurecht. Lass nachts ein Licht an und zähl ab und zu deine Sachen. So habe ich es auch gemacht.
+
+[2]
+Ich zähle. Angefangen hat es mit den Fackeln, davon hat man nie genug. Zehn an den Wänden, zwei an der Tür. Jeden Abend vor dem Schlafen.
+
+Klingt albern. Aber man schläft besser, wenn die Zahl stimmt.
+
+[3]
+Heute Abend dreizehn Fackeln. Ich bin zweimal herum. Gemacht hatte ich zwölf.
+
+Die neue hing neben dem Bett und brannte gut. Ich ließ sie hängen. Wegen einer Zahl macht man kein Licht aus.
+
+[4]
+Heute lag ein Zettel in meiner Truhe, unter den Äpfeln. Darauf stand: Du kommst hier schon zurecht.
+
+Ich habe mich den ganzen Tag gefreut. Erst am Abend fiel mir ein, dass außer mir noch nie jemand in diesem Haus war.
+
+[5]
+Ich habe Sand vor die Truhe gestreut und glatt gestrichen. Am Morgen war er immer noch glatt.
+
+In der Truhe lag ein neuer Zettel. Darauf stand, das mit dem Sand sei eine gute Idee.
+
+[6]
+Sie kommen jetzt alle paar Tage. Einer wusste, wie oft ich nachts aufstehe. Einer wusste, was ich zur Kuh sage.
+...
+Auf dem letzten stand nur eine Zahl. Vierzehn. Ich habe die Fackeln gezählt und kam auf dreizehn. Dann fiel mir der Keller ein.
+
+[7]
+Drei Nächte habe ich vor der Truhe gesessen. Niemand kam. Der Deckel hat sich nicht bewegt.
+
+Am vierten Morgen habe ich sie trotzdem aufgemacht. Der Zettel lag ganz oben. Danach hatte ich Tinte am Daumen.
+
+[8]
+Ich bin ausgezogen. Ich schlafe jetzt draußen, ein gutes Stück weg, wo ich die Tür im Blick habe. Wenn jemand hineingeht, sehe ich ihn.
+...
+Bisher niemand. Aber von hier aus kenne ich das Haus viel besser. Ich habe angefangen, mir Sachen aufzuschreiben.
+
+[9]
+{came} Du hast mich nicht gesehen. Ich habe mich über das Licht gefreut.
+
+Das ist nicht meine alte Truhe, das weiß ich. Die kam mit dir.
+...
+Ich zähle immer noch, aus Gewohnheit. {nights}
+
+[came]
+Dann kamst du.
+
+[came.named]
+Dann kamst du, {player}.
+
+[nights.none]
+Du hast dich bisher kein einziges Mal schlafen gelegt.
+
+[nights.one]
+Du hast dich bisher einmal schlafen gelegt.
+
+[nights.many]
+Du hast dich bisher {n} Mal schlafen gelegt.
+
+[10]
+{deaths} Du redest nie davon.
+
+{grave}
+
+[10.alive]
+Du bist noch kein einziges Mal gestorben. Ich sehe jeden Morgen nach.
+
+Eine Zeile habe ich dafür freigelassen. Nur der Ordnung halber.
+
+[deaths.one]
+Du bist einmal gestorben.
+
+[deaths.many]
+Du bist {n} Mal gestorben.
+
+[grave]
+Ich war an der letzten Stelle, x {x}, z {z}. Ich bin geblieben, bis es hell wurde. Einer muss ja.
+
+[grave.far]
+Die letzte Stelle war keine, zu der man laufen kann. Das hat mich länger beschäftigt, als ich dachte.
+
+[11]
+{unopened} {contents} Ich habe nichts angefasst, nur gezählt.
+...
+Inzwischen weiß ich, von wem meine Zettel waren. Er hat vor mir hier gewohnt.
+
+[unopened.none]
+Du warst heute schon an dieser Truhe.
+
+[unopened.one]
+Du hast diese Truhe seit gestern nicht aufgemacht.
+
+[unopened.many]
+Du hast diese Truhe seit {n} Tagen nicht aufgemacht.
+
+[contents.none]
+Sie ist leer.
+
+[contents.one]
+Es ist genau eine Sache drin.
+
+[contents.mostly]
+Es sind {n} Sachen drin, das meiste davon {item}.
+
+[contents.mixed]
+Es sind {n} Sachen drin, von allem etwas.
+
+[12.camp]
+Das ist der letzte Zettel. Mein Lager ist bei x {x}, z {z}. {steps}
+
+Im Fass liegen Papier und Tinte. Ich brauche beides nicht mehr.
+...
+Nach dir wird hier wieder jemand wohnen.
+
+Schreib ihm. Schreib ihm, dass er hier schon zurechtkommt.
+
+[steps.bed]
+Von dort sind es {n} Schritte bis zu deinem Bett. Ich bin sie zwölfmal gegangen.
+
+[steps.chest]
+Von dort sind es {n} Schritte bis zu dieser Truhe. Ich bin sie zwölfmal gegangen.
+
+[steps.far]
+Den Weg hierher bin ich zwölfmal gegangen.
+
+[12.nowhere]
+Das ist der letzte Zettel. Du willst bestimmt wissen, wo ich schlafe.
+
+Ich würde dir die Stelle aufschreiben, aber sie ist nicht so weit weg, dass man dafür Zahlen braucht.
+
+Mit dem Zählen höre ich jetzt auf.
+...
+Nach dir wird hier wieder jemand wohnen.
+
+Schreib ihm. Schreib ihm, dass er hier schon zurechtkommt.
+
+[old.name]
+Alter Zettel
+
+[old]
+Du kommst hier schon zurecht.
+
+[loose]
+Ich habe nur geschaut.
+Eine von diesen Sachen gehört dir nicht.
+Zähl noch mal.
+Diese Truhe machst du lauter zu als die anderen.
+{n} Tage. Ich dachte schon, du hättest sie vergessen.
+Lass heute Nacht bitte das Licht an.
+Ich passe hier rein. Ich habe es ausprobiert.
+Noch nicht.

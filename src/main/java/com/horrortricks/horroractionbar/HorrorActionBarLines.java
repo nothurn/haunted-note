@@ -64,6 +64,21 @@ final class HorrorActionBarLines {
       return lines != null && !lines.isEmpty() ? lines.get(random.nextInt(lines.size())) : "Back again?";
    }
 
+   static String[] selectSlipPair(RandomSource random) {
+      List<String> lines = LINES_BY_CATEGORY.get(HorrorActionBarCategory.SLIP);
+      if (lines != null && !lines.isEmpty()) {
+         String raw = lines.get(random.nextInt(lines.size()));
+         int sep = raw.indexOf("||");
+         if (sep > 0 && sep + 2 < raw.length()) {
+            return new String[]{raw.substring(0, sep).trim(), raw.substring(sep + 2).trim()};
+         }
+      }
+      return new String[]{
+         "The silence in the {biome} settled cleanly.",
+         "The silence in the {biome} wasn't empty."
+      };
+   }
+
    private static HorrorActionBarCombo selectCombo(RandomSource random, EnumSet<HorrorActionBarCategory> matchedCategories) {
       List<HorrorActionBarCombo> candidates = new ArrayList<>();
       int totalWeight = 0;

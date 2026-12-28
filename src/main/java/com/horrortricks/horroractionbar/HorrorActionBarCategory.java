@@ -13,6 +13,9 @@ enum HorrorActionBarCategory {
    DEEP("deep", 5, HorrorActionBarCategory.Kind.SITUATIONAL),
    DEEP_NIGHT("deep_night", 4, HorrorActionBarCategory.Kind.SITUATIONAL),
    MOUNTAIN("mountain", 5, HorrorActionBarCategory.Kind.SITUATIONAL),
+   VOID_EDGE("void_edge", 6, HorrorActionBarCategory.Kind.SITUATIONAL),
+   CONTAINER_NIGHT("container_night", 7, HorrorActionBarCategory.Kind.SITUATIONAL),
+   POST_WAKE("post_wake", 7, HorrorActionBarCategory.Kind.SITUATIONAL),
    MOUNTAIN_NIGHT("mountain_night", 6, HorrorActionBarCategory.Kind.COMBO),
    MOUNTAIN_ALONE("mountain_alone", 6, HorrorActionBarCategory.Kind.COMBO),
    DEEP_MIDNIGHT("deep_midnight", 7, HorrorActionBarCategory.Kind.COMBO),
@@ -21,7 +24,8 @@ enum HorrorActionBarCategory {
    DEPTH_BURIED("depth_buried", 0, HorrorActionBarCategory.Kind.PHRASE),
    DEPTH_DEEP("depth_deep", 0, HorrorActionBarCategory.Kind.PHRASE),
    DEPTH_ABYSSAL("depth_abyssal", 0, HorrorActionBarCategory.Kind.PHRASE),
-   RESPAWN("respawn", 0, HorrorActionBarCategory.Kind.TRIGGERED);
+   RESPAWN("respawn", 0, HorrorActionBarCategory.Kind.TRIGGERED),
+   SLIP("slip", 0, HorrorActionBarCategory.Kind.TRIGGERED);
 
    private final String key;
    private final int weight;

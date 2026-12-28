@@ -1,0 +1,171 @@
+# Haunted Note - the notes that turn up in chests (English)
+#
+# Same idea as lines.txt: a bracketed header starts a section, lines starting with '#' are ignored.
+# Unlike lines.txt a section is one whole text, so blank lines inside it are kept as paragraphs.
+# A line with three dots (...) turns the paper over, everything after it is written on the back.
+#
+# [1] to [12] are the story, always found in this order. Names in curly brackets are filled in
+# with something true about the player's own world when the note is written. The sections with a
+# word as their name are the pieces used for that. Every section must exist in notes_de.txt too.
+
+[name]
+Folded note
+
+[1]
+I lived here before you. I don't need anything from this chest, I am only borrowing a corner of it.
+
+You will do fine here. Keep a light on at night and count your things now and then. That is what I did.
+
+[2]
+I count. It began with torches, because there are never enough of them. Ten on the walls, two by the door. Every evening before bed.
+
+It sounds silly. But you sleep better when the number is right.
+
+[3]
+Thirteen torches tonight. I went round twice. I had only made twelve.
+
+The new one was next to the bed and burned well. I left it there. Nobody puts out a light because of a number.
+
+[4]
+There was a note in my chest today, under the apples. It said: You will do fine here.
+
+I was glad about it all day. It was evening before I remembered that nobody but me has ever been in this house.
+
+[5]
+I spread sand in front of the chest and smoothed it flat. In the morning it was still flat.
+
+There was a new note inside. It said the sand was a good idea.
+
+[6]
+They come every few days now. One knew how often I get up at night. One knew what I say to the cow.
+...
+The last was only a number. Fourteen. I counted the torches and got thirteen. Then I remembered the cellar.
+
+[7]
+I sat in front of the chest for three nights. Nobody came. The lid did not move.
+
+On the fourth morning I opened it anyway. The note was right on top. Afterwards I had ink on my thumb.
+
+[8]
+I have moved out. I sleep outside now, a good way off, where I can keep an eye on the door. If somebody goes in, I will see him.
+...
+Nobody so far. But I know the house much better from here. I have started to write things down.
+
+[9]
+{came} You did not see me. I was glad about the light.
+
+This is not my old chest, I know that. It came with you.
+...
+I still count, out of habit. {nights}
+
+[came]
+Then you came.
+
+[came.named]
+Then you came, {player}.
+
+[nights.none]
+You have not gone to bed once so far.
+
+[nights.one]
+You have gone to bed once so far.
+
+[nights.many]
+You have gone to bed {n} times so far.
+
+[10]
+{deaths} You never mention it.
+
+{grave}
+
+[10.alive]
+You have not died yet. I check every morning.
+
+I have left a line free for it. Only to keep things in order.
+
+[deaths.one]
+You have died once.
+
+[deaths.many]
+You have died {n} times.
+
+[grave]
+I went to the last place, x {x}, z {z}. I stayed until it got light. Somebody has to.
+
+[grave.far]
+The last place was not one I can walk to. That stayed with me longer than I expected.
+
+[11]
+{unopened} {contents} I touched nothing, I only counted.
+...
+I know by now who wrote mine. He lived here before me.
+
+[unopened.none]
+You have been at this chest today.
+
+[unopened.one]
+You have not opened this chest since yesterday.
+
+[unopened.many]
+You have not opened this chest for {n} days.
+
+[contents.none]
+It is empty.
+
+[contents.one]
+There is one thing in it.
+
+[contents.mostly]
+There are {n} things in it, mostly {item}.
+
+[contents.mixed]
+There are {n} things in it, a bit of everything.
+
+[12.camp]
+This is the last one. My camp is at x {x}, z {z}. {steps}
+
+There is paper and ink in the barrel. I don't need it any more.
+...
+Somebody will live here after you.
+
+Write to them. Tell them they will do fine here.
+
+[steps.bed]
+From there it is {n} steps to your bed. I have walked them twelve times.
+
+[steps.chest]
+From there it is {n} steps to this chest. I have walked them twelve times.
+
+[steps.far]
+I have made the walk twelve times.
+
+[12.nowhere]
+This is the last one. You will want to know where I sleep.
+
+I would write down the place, but it is not far enough away to need numbers.
+
+I am done counting now.
+...
+Somebody will live here after you.
+
+Write to them. Tell them they will do fine here.
+
+# The note that is still lying in the barrel at the camp.
+
+[old.name]
+Old note
+
+[old]
+You will do fine here.
+
+# Single notes for noteStory = false. One line is one note, each is found only once.
+
+[loose]
+I was only looking.
+One of these things is not yours.
+Count again.
+You close this one louder than the others.
+{n} days. I thought you had forgotten about it.
+Please leave the light on tonight.
+I fit in here. I tried.
+Not yet.

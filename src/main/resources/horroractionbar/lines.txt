@@ -196,6 +196,31 @@ You came back. Not everyone does.
 Still you. Mostly.
 Welcome back, {player}. It missed you.
 
+[void_edge]
+The wind below the ledge isn't moving upward on its own.
+The drop ends further down than the fog lets on.
+A loose pebble fell off the edge, though nobody stepped near it.
+Something under the platform shifted its weight just now.
+
+[container_night]
+The lid was already slightly ajar before you touched it.
+The latch settled back into place as if someone let go a moment ago.
+Inside the chest, the dust is undisturbed everywhere except one corner.
+The wood around the hinges is still faintly warm.
+
+[post_wake]
+The morning arrived, but the room still feels like midnight.
+The doorway wasn't open to that angle when you lay down.
+Outside the window, the grass is flattened in a single line.
+The air near the bed stayed still all night.
+
+[slip]
+The silence in the {biome} settled cleanly. || The silence in the {biome} wasn't empty.
+Your shadow sits steady against the wall. || Your shadow moved half a beat too late.
+Nothing in this room has moved since you left. || Almost nothing in this room has moved since you left.
+The torches hold the dark back at the doorway. || Something in the doorway isn't keeping back.
+The {biome} looks just the way you left it. || The {biome} looks almost the way you left it.
+
 # --- Depth phrase fragments. Must complete the sentence "You're ___". See the header above. ---
 
 [depth_shallow]
